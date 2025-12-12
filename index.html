@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dully Luxury Watch Shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+  body{background:#0a0a0a;color:#fff;overflow-x:hidden;}
+  a{text-decoration:none;color:inherit;}
+  section{padding:80px 20px;}
+  h1,h2,h3{margin-bottom:20px;}
+  button{cursor:pointer;padding:12px 25px;border:none;border-radius:10px;font-weight:600;transition:all 0.3s ease;}
+  /* Hero */
+  header{height:100vh; background:#000; position:relative; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; overflow:hidden;}
+  header::before{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(180deg, rgba(10,10,10,0.6), rgba(0,0,0,0.6));z-index:1;}
+  .hero-slide{position:absolute;width:100%;height:100%;top:0;left:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1s;}
+  .hero-slide.active{opacity:1;}
+  header h1{position:relative; z-index:2; font-size:3rem;}
+  header h2{position:relative; z-index:2; font-size:1.8rem;font-weight:400;margin-bottom:10px;}
+  header p.location{position:relative; z-index:2;font-size:1rem;margin-bottom:30px;}
+  header button{position:relative; z-index:2;background:linear-gradient(45deg,#ff4d6d,#6a5cff); color:#fff; font-size:1rem; box-shadow:0 5px 15px rgba(0,0,0,0.2);}
+  header button:hover{transform:scale(1.05) rotate(-2deg); background:linear-gradient(45deg,#6a5cff,#ff4d6d);}
+  /* Menu */
+  .menu-btn{position:absolute;top:20px;right:20px;z-index:10;cursor:pointer;display:flex;flex-direction:column;gap:6px;width:30px;}
+  .menu-btn div{height:4px;background:#fff;border-radius:2px;transition:all 0.3s;}
+  .menu-btn.active div:nth-child(1){transform:rotate(45deg) translate(5px,5px);}
+  .menu-btn.active div:nth-child(2){opacity:0;}
+  .menu-btn.active div:nth-child(3){transform:rotate(-45deg) translate(5px,-5px);}
+  nav{position:absolute;top:60px;right:20px;background:rgba(0,0,0,0.8);padding:20px;border-radius:10px;display:none;flex-direction:column;gap:15px;z-index:10;}
+  nav a{color:#fff;font-weight:600;}
+  nav.show{display:flex;}
+  /* About */
+  #about{text-align:center;}
+  #about p{max-width:700px;margin:0 auto;font-size:1.1rem;line-height:1.6;}
+  /* Custom Designs */
+  #custom-design{background:#111;}
+  .custom-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;max-width:1100px;margin:0 auto;}
+  .custom-card{background:#1a1a1a;padding:10px;border-radius:12px;overflow:hidden;transition:transform 0.3s;}
+  .custom-card img{width:100%;border-radius:8px;display:block;}
+  .custom-card:hover{transform:translateY(-10px);}
+  /* Contact */
+  #contact{text-align:center;}
+  #contact a{color:#0f0;text-decoration:underline;font-weight:600;}
+  /* Footer */
+  footer{text-align:center;padding:30px 0;background:#111;color:#fff;display:flex;gap:15px;justify-content:center;}
+  footer a{color:#fff;}
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<header>
+  <div class="hero-slide active" style="background-image:url('https://i.postimg.cc/3Jpt8sKK/slide3.jpg');"></div>
+  <div class="hero-slide" style="background-image:url('https://i.postimg.cc/Y2TXwrwk/slide_2.jpg');"></div>
+  <div class="hero-slide" style="background-image:url('https://i.postimg.cc/Qx5f82X7/slide1.png');"></div>
+  <div class="hero-slide" style="background-image:url('https://i.postimg.cc/GhYXLWcG/hero_W.png');"></div>
+
+  <h1>Dully Luxury Watch Shop</h1>
+  <h2>Exquisite Timepieces Since 2024</h2>
+  <p class="location">Mombasa, Kenya</p>
+  <button onclick="document.getElementById('custom-design').scrollIntoView({behavior:'smooth'})">View Collection</button>
+
+  <div class="menu-btn" id="menu-btn">
+    <div></div><div></div><div></div>
+  </div>
+  <nav id="menu">
+    <a href="#">Home</a>
+    <a href="#about">About</a>
+    <a href="#custom-design">Custom Designs</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- About -->
+<section id="about">
+  <h2>About Us</h2>
+  <p>Dully Luxury Watch Shop, founded in 2024, located in Mombasa, Kenya. We specialize in the finest timepieces combining elegance, craftsmanship, and innovation.</p>
+</section>
+
+<!-- Custom Designs -->
+<section id="custom-design">
+  <h2 style="text-align:center;margin-bottom:40px;">Custom Designs</h2>
+  <div class="custom-container">
+    <div class="custom-card"><img src="https://i.postimg.cc/zD4d1z1z/custom1.jpg" alt="Custom Watch 1"></div>
+    <div class="custom-card"><img src="https://i.postimg.cc/J7STWrWt/custom2.jpg" alt="Custom Watch 2"></div>
+    <div class="custom-card"><img src="https://i.postimg.cc/bY46jyjN/custom3.jpg" alt="Custom Watch 3"></div>
+    <div class="custom-card"><img src="https://i.postimg.cc/SQHZpSpF/custom4.jpg" alt="Custom Watch 4"></div>
+    <div class="custom-card"><img src="https://i.postimg.cc/kMLjdJPk/custom5.jpg" alt="Custom Watch 5"></div>
+    <div class="custom-card"><img src="https://i.postimg.cc/66FHNWNx/custom6.jpg" alt="Custom Watch 6"></div>
+    <div class="custom-card"><img src="https://i.postimg.cc/2jgHfkN9/custom7.jpg" alt="Custom Watch 7"></div>
+    <div class="custom-card"><img src="https://i.postimg.cc/BZjhy8ky/custom_8.jpg" alt="Custom Watch 8"></div>
+    <div class="custom-card"><img src="https://i.postimg.cc/DfSCDWHM/custom_9.jpg" alt="Custom Watch 9"></div>
+    <div class="custom-card"><img src="https://i.postimg.cc/nVXd5sgg/custom10.jpg" alt="Custom Watch 10"></div>
+    <div class="custom-card"><img src="https://i.postimg.cc/h4XCwJ6N/custom11.jpg" alt="Custom Watch 11"></div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <h2>Contact Us</h2>
+  <p><a href="https://wa.me/0110653221?text=Hi%20Dully%20Luxury%20Watch%20Shop,%20I%20want%20to%20order%20a%20watch" target="_blank">Order Now on WhatsApp</a></p>
+</section>
+
+<!-- Footer -->
+<footer>
+  <a href="#">Facebook</a>
+  <a href="#">Instagram</a>
+  <a href="#">Twitter</a>
+  <a href="#">LinkedIn</a>
+</footer>
+
+<script>
+  // Hero slider
+  const slides = document.querySelectorAll('.hero-slide');
+  let index = 0;
+  setInterval(() => {
+    slides[index].classList.remove('active');
+    index = (index+1)%slides.length;
+    slides[index].classList.add('active');
+  }, 4000);
+
+  // Menu toggle
+  const menuBtn = document.getElementById('menu-btn');
+  const menu = document.getElementById('menu');
+  menuBtn.addEventListener('click', () => {
+    menuBtn.classList.toggle('active');
+    menu.classList.toggle('show');
+  });
+
+  // GSAP animations
+  gsap.from("header h1",{duration:1,y:-50,opacity:0});
+  gsap.from("header h2",{duration:1,y:50,opacity:0,delay:0.5});
+  gsap.from("header p.location",{duration:1,opacity:0,delay:1});
+  gsap.from(".custom-card",{duration:1,opacity:0,y:30,stagger:0.2,scrollTrigger:{trigger:".custom-container"}});
+</script>
+</body>
+</html>
